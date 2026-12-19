@@ -8,7 +8,7 @@ argument-hint: "<회사 폴더 | 공고 파일 경로 | 공고 링크 | 공고 �
 
 공고 하나를 받아 Master에서 무엇을 넣고 뺄지 고르고, 그 이유를 회사 폴더의 `선별.md`로 저장한다.
 
-**먼저 읽는다**: `docs/apply/config.md`, `docs/apply/rules.md`, `docs/apply/master-map.md`, `docs/apply/facts.md`. `docs/apply/`가 없으면 멈추고 `/apply-kit:setup`을 먼저 돌리자고 한다.
+**먼저 읽는다**: `docs/apply/config.md`, `docs/apply/rules.md`, `docs/apply/master-map.md`, `docs/apply/facts.md`. `docs/apply/`가 없으면 멈추고 `/career-docs:setup`을 먼저 돌리자고 한다.
 
 ## 0. 지킬 것
 

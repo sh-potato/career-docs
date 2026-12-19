@@ -1,5 +1,5 @@
 {
-  "name": "apply-kit",
+  "name": "career-docs",
   "owner": {
     "name": "sh-potato"
   },
@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "name": "apply-kit",
+      "name": "career-docs",
       "source": "./",
       "description": "Master 이력서·포트폴리오를 공고마다 맞춰 제출본까지 만들고, 사용자의 문구 규칙을 쌓는다."
     }

@@ -1,4 +1,4 @@
-# apply-kit: export a .docx or .pptx to PDF with Word/PowerPoint, count pages,
+# career-docs: export a .docx or .pptx to PDF with Word/PowerPoint, count pages,
 # and (docx only) report on which page each probe text starts.
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File export.ps1 -Path <file> [-Pdf <out.pdf>] [-ProbeFile <probes.txt>]
@@ -36,7 +36,7 @@ if (-not $Pdf) { $Pdf = [System.IO.Path]::ChangeExtension($src, '.pdf') }
 if (-not [System.IO.Path]::IsPathRooted($Pdf)) { $Pdf = Join-Path (Get-Location).Path $Pdf }
 $Pdf = [string][System.IO.Path]::GetFullPath([string]$Pdf)
 
-$tmpDir = Join-Path $env:TEMP ("apply-kit-" + [guid]::NewGuid().ToString('N'))
+$tmpDir = Join-Path $env:TEMP ("career-docs-" + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $tmpDir | Out-Null
 # Paths go to COM as [string]: a Join-Path result is a wrapped object, and
 # Word's ExportAsFixedFormat was seen to hang forever when given one.

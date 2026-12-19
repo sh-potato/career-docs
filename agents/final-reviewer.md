@@ -1,6 +1,6 @@
 ---
 name: final-reviewer
-description: "apply-kit 제출 전 독립 검토. 회사 판 이력서·포트폴리오(제출 PDF와 docx·pptx)를 공고, 사실 장부, 사용자 규칙과 대조해 틀린 숫자, 근거 없는 사실과 기여, 남은 다른 회사 이름과 'Master', 서류끼리 어긋난 기간·이름, 쪽 수 초과, 규칙 위반을 찾는다. 읽기만 하고 고치지 않는다. apply 스킬의 8단계가 부른다."
+description: "career-docs 제출 전 독립 검토. 회사 판 이력서·포트폴리오(제출 PDF와 docx·pptx)를 공고, 사실 장부, 사용자 규칙과 대조해 틀린 숫자, 근거 없는 사실과 기여, 남은 다른 회사 이름과 'Master', 서류끼리 어긋난 기간·이름, 쪽 수 초과, 규칙 위반을 찾는다. 읽기만 하고 고치지 않는다. apply 스킬의 8단계가 부른다."
 tools: Read, Grep, Glob, Bash
 ---
 

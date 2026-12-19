@@ -7,7 +7,7 @@ description: "이력서·포트폴리오·경력기술서의 문구를 쓰거나
 
 사용자는 서류를 한 자리씩 직접 정한다. 이 스킬이 할 일은 그 자리의 후보를 내고, 고른 것을 글자 그대로 넣고, 그 결정을 기록해 다음에 같은 말을 다시 하지 않게 하는 것이다.
 
-**먼저 읽는다**: `docs/apply/rules.md`(이 문서의 기본값보다 먼저), `docs/apply/facts.md`, `docs/apply/change-log.md`에서 같은 종류의 자리를 다룬 절. `docs/apply/`가 없으면 `/apply-kit:setup`을 권하고, 그래도 지금 하자고 하면 기본값으로 하되 기록은 남기지 않는다고 알린다.
+**먼저 읽는다**: `docs/apply/rules.md`(이 문서의 기본값보다 먼저), `docs/apply/facts.md`, `docs/apply/change-log.md`에서 같은 종류의 자리를 다룬 절. `docs/apply/`가 없으면 `/career-docs:setup`을 권하고, 그래도 지금 하자고 하면 기본값으로 하되 기록은 남기지 않는다고 알린다.
 
 ## 1. 답하는 방식
 

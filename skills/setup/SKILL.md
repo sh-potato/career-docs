@@ -1,12 +1,12 @@
 ---
 name: setup
-description: "apply-kit 처음 세팅과 학습. 작업 폴더에서 지금 쓰는 이력서·포트폴리오를 찾아 Master를 정하고, Master 지도(묶음과 주소), 사실 장부, 말투와 서류 규칙, 폴더와 제출본 설정을 docs/apply/에 만든다. 다른 apply-kit 스킬을 쓰기 전에 한 번 돌리고, 설정을 바꾸거나 Master가 크게 바뀌면 다시 돌린다."
+description: "career-docs 처음 세팅과 학습. 작업 폴더에서 지금 쓰는 이력서·포트폴리오를 찾아 Master를 정하고, Master 지도(묶음과 주소), 사실 장부, 말투와 서류 규칙, 폴더와 제출본 설정을 docs/apply/에 만든다. 다른 career-docs 스킬을 쓰기 전에 한 번 돌리고, 설정을 바꾸거나 Master가 크게 바뀌면 다시 돌린다."
 disable-model-invocation: true
 ---
 
 # setup: 처음 세팅과 학습
 
-다른 apply-kit 스킬(`jd-match`, `apply`, `wording`)이 읽는 작업 폴더 문서를 만든다. 모두 작업 폴더의 `docs/apply/`에 둔다.
+다른 career-docs 스킬(`jd-match`, `apply`, `wording`)이 읽는 작업 폴더 문서를 만든다. 모두 작업 폴더의 `docs/apply/`에 둔다.
 
 | 문서 | 담는 것 | 틀 |
 |---|---|---|
@@ -43,7 +43,7 @@ disable-model-invocation: true
    - Master 후보 하나로 `office.py map`을 돌린다.
    - Master 후보로 `export.ps1`을 돌려 PDF가 만들어지는지, 쪽 수가 나오는지 본다(스크립트가 사본을 연다). PDF는 `docs/apply/backup/` 같은 작업용 자리에 쓴다. 멈췄을 때의 처리는 tools.md의 export.ps1 절을 따른다. 실패하면 "PDF는 Office에서 직접 내보내고, 쪽 수와 글자 확인만 자동으로 한다"로 기록한다.
    - 스크립트 사용법은 [../apply/tools.md](../apply/tools.md)에 있다.
-6. 이미 있는 `CLAUDE.md`에 `## apply-kit` 절이 있는지 본다.
+6. 이미 있는 `CLAUDE.md`에 `## career-docs` 절이 있는지 본다.
 
 다 보았으면 찾은 것을 표로 짧게 보여 준다. 없는 것은 "없음"으로 적는다.
 
@@ -100,12 +100,12 @@ disable-model-invocation: true
 2. `CLAUDE.md`(없으면 `AGENTS.md`, 둘 다 없으면 어느 것을 만들지 묻는다)에 아래 절을 더한다. 같은 절이 있으면 그 자리만 고치고, 다른 절(다른 플러그인의 `## Agent skills` 같은 것)은 건드리지 않는다.
 
 ```markdown
-## apply-kit
+## career-docs
 
-지원 서류(이력서, 포트폴리오) 일은 apply-kit 스킬로 한다. 먼저 `docs/apply/config.md`와 `docs/apply/rules.md`를 읽는다.
+지원 서류(이력서, 포트폴리오) 일은 career-docs 스킬로 한다. 먼저 `docs/apply/config.md`와 `docs/apply/rules.md`를 읽는다.
 - 서류에 쓰는 숫자와 사실은 `docs/apply/facts.md`에 있는 것만 쓴다.
 - 문구가 정해지거나 사용자가 글자를 고치면 `docs/apply/change-log.md`에 남긴다.
-- 공고 분석: `/apply-kit:jd-match`, 공고 하나 끝까지: `/apply-kit:apply`, 문구 다듬기: `/apply-kit:wording`.
+- 공고 분석: `/career-docs:jd-match`, 공고 하나 끝까지: `/career-docs:apply`, 문구 다듬기: `/career-docs:wording`.
 ```
 
 3. `Master/`에 Master 사본을 두고 `Master/backup/`을 만든다.
@@ -113,4 +113,4 @@ disable-model-invocation: true
 
 ## 6. 끝
 
-무엇을 썼는지, 고칠 수 없는 곳이 있었는지, 환경 점검 결과를 짧게 알린다. 다음에 할 일을 하나 권한다: 공고가 있으면 `/apply-kit:apply <공고 링크나 본문>`, 없으면 `/apply-kit:wording`으로 Master 문구 다듬기.
+무엇을 썼는지, 고칠 수 없는 곳이 있었는지, 환경 점검 결과를 짧게 알린다. 다음에 할 일을 하나 권한다: 공고가 있으면 `/career-docs:apply <공고 링크나 본문>`, 없으면 `/career-docs:wording`으로 Master 문구 다듬기.

@@ -1,4 +1,4 @@
-# apply-kit
+# career-docs
 
 채용 공고마다 이력서와 포트폴리오를 손으로 고치는 일을 Claude Code로 옮긴 플러그인입니다.
 
@@ -21,8 +21,8 @@
 Claude Code에서:
 
 ```
-/plugin marketplace add sh-potato/apply-kit
-/plugin install apply-kit@apply-kit
+/plugin marketplace add sh-potato/career-docs
+/plugin install career-docs@career-docs
 ```
 
 설치한 뒤 Claude Code를 다시 시작합니다.
@@ -30,7 +30,7 @@ Claude Code에서:
 업데이트:
 
 ```
-/plugin marketplace update apply-kit
+/plugin marketplace update career-docs
 ```
 
 ## 쓰는 법
@@ -39,10 +39,10 @@ Claude Code에서:
 
 | 명령 | 하는 일 |
 |---|---|
-| `/apply-kit:setup` | **처음 한 번.** 폴더의 서류를 살펴 Master를 정하고, 묶음 지도, 사실 장부, 말투와 규칙을 `docs/apply/`에 만듭니다. 묻는 말에 답하면 됩니다. 다시 돌리면 고칠 곳만 고칩니다. |
-| `/apply-kit:apply <공고 링크나 본문>` | 공고 하나를 제출 PDF까지 만듭니다: 공고 저장 → 선별 → 구성 후보와 쪽 수 → 문구 → 포트폴리오 → 제출본과 검사 → 독립 검토 → 폴더 정리 → Master 반영 |
-| `/apply-kit:jd-match <공고>` | 공고 분석과 선별 문서만 만듭니다(파일은 고치지 않음). "지원할 만한가"를 볼 때 씁니다. |
-| `/apply-kit:wording` | 문구 후보를 받거나 Master 문구를 다듬습니다. "이 줄 다듬어 줘", "후보 줘"라고만 해도 불립니다. |
+| `/career-docs:setup` | **처음 한 번.** 폴더의 서류를 살펴 Master를 정하고, 묶음 지도, 사실 장부, 말투와 규칙을 `docs/apply/`에 만듭니다. 묻는 말에 답하면 됩니다. 다시 돌리면 고칠 곳만 고칩니다. |
+| `/career-docs:apply <공고 링크나 본문>` | 공고 하나를 제출 PDF까지 만듭니다: 공고 저장 → 선별 → 구성 후보와 쪽 수 → 문구 → 포트폴리오 → 제출본과 검사 → 독립 검토 → 폴더 정리 → Master 반영 |
+| `/career-docs:jd-match <공고>` | 공고 분석과 선별 문서만 만듭니다(Master와 회사 판은 고치지 않음). "지원할 만한가"를 볼 때 씁니다. |
+| `/career-docs:wording` | 문구 후보를 받거나 Master 문구를 다듬습니다. "이 줄 다듬어 줘", "후보 줘"라고만 해도 불립니다. |
 
 ## 작업 폴더에 생기는 것
 

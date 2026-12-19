@@ -1,4 +1,4 @@
-# apply-kit 설정
+# career-docs 설정
 
 > setup이 만들고, setup을 다시 돌리면 고칩니다. 직접 고쳐도 됩니다.
 

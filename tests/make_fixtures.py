@@ -1,4 +1,4 @@
-"""Make fake resumes and a fake portfolio for testing apply-kit.
+"""Make fake resumes and a fake portfolio for testing career-docs.
 
     python -X utf8 make_fixtures.py <output folder>
 

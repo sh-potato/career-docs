@@ -1,4 +1,4 @@
-"""apply-kit office tool: map, build, props, scan and text for .docx and .pptx files.
+"""career-docs office tool: map, build, props, scan and text for .docx and .pptx files.
 
 Run with:  python -X utf8 office.py <command> ...
 
@@ -72,7 +72,7 @@ XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
 NS_R = {"r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
-BUILT_RECORD = ".apply-kit-built.json"
+BUILT_RECORD = ".career-docs-built.json"
 
 
 class PlanError(Exception):

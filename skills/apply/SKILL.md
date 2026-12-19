@@ -6,7 +6,7 @@ argument-hint: "<공고 링크 | 공고 본문 | 회사 폴더>"
 
 # apply: 공고 하나를 제출본까지
 
-**먼저 읽는다**: `docs/apply/config.md`, `docs/apply/rules.md`, `docs/apply/master-map.md`, `docs/apply/facts.md`, `docs/apply/change-log.md`의 끝 부분. `docs/apply/`가 없으면 멈추고 `/apply-kit:setup`을 먼저 돌리자고 한다.
+**먼저 읽는다**: `docs/apply/config.md`, `docs/apply/rules.md`, `docs/apply/master-map.md`, `docs/apply/facts.md`, `docs/apply/change-log.md`의 끝 부분. `docs/apply/`가 없으면 멈추고 `/career-docs:setup`을 먼저 돌리자고 한다.
 
 스크립트 사용법은 [tools.md](tools.md)에 있다. 스크립트는 이 스킬 폴더의 `scripts/`다.
 
@@ -82,7 +82,7 @@ argument-hint: "<공고 링크 | 공고 본문 | 회사 폴더>"
 
 ## 8. 독립 검토
 
-`apply-kit:final-reviewer` 에이전트(Agent 도구의 subagent_type)에게 맡긴다. 이 에이전트는 서류를 고치지 않고 읽기만 한다. 넘길 것:
+`career-docs:final-reviewer` 에이전트(Agent 도구의 subagent_type)에게 맡긴다. 이 에이전트는 서류를 고치지 않고 읽기만 한다. 넘길 것:
 - 공고(`채용공고.md`)와 선별 문서 경로
 - 제출 PDF, 회사 판 docx·pptx 경로
 - `docs/apply/facts.md`, `rules.md`, `master-map.md`, `config.md` 경로
