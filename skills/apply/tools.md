@@ -74,3 +74,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File <scripts>/export.ps1 -Path <
   5. 그 뒤로는 사용자에게 Office에서 직접 PDF로 저장해 달라고 하고, 쪽 수와 글자 확인만 한다.
 - PowerPoint는 사용자 한 명에 하나만 뜬다. 사용자가 PowerPoint를 열어 둔 채면 내보내기가 그 창 안에서 돌고, 스크립트는 그 창을 닫지 않는다. 멈추면 사용자 창도 함께 멈출 수 있으니, 포트폴리오를 내보내기 전에 PowerPoint를 닫아 달라고 한다.
 - Bash에서 Python과 PowerShell을 부를 때 경로에 한글이나 빈칸이 있으면 따옴표로 감싼다.
+- Git Bash는 `/`로 시작하는 인자를 Windows 경로로 바꿔 버린다(예: `scan`에 넘긴 `"/ 18"`). 그런 글자를 넘길 때는 명령 앞에 `MSYS_NO_PATHCONV=1`을 붙인다.
