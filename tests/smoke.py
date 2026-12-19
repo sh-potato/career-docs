@@ -102,6 +102,14 @@ def main():
         {"op": "insert_after", "at": "3/r1c2/p1", "lines": ["코호트 분석 체계 구축"]},
         {"op": "replace", "at": "0/r2c1/p0", "old": None, "new": "새 소개 문장"},
     ]))
+    run("build", "이력서_예시커머스.docx", "t2.docx", plan("rm.json", [
+        {"op": "remove", "at": "3/r1c2/p1", "expect": "재구매"},
+        {"op": "remove", "at": "3/r2c0/p0", "expect": "샘플랩"}]))
+    t2 = run("text", "t2.docx")
+    check("재구매 분석으로" not in t2 and "주문 데이터 마트 구축" in t2 and "샘플랩" not in t2, "remove cell paragraphs")
+    run("build", "포트폴리오_Master.pptx", "rm.pptx", plan("rm2.json", [
+        {"op": "remove", "at": "s5/#3/p2", "expect": "성과"}]))
+    check("성과: 재구매율" not in run("text", "rm.pptx"), "remove pptx paragraph")
     t = run("text", "t.docx")
     check("4.1%p(6개월)" in t and "코호트 분석 체계 구축" in t and "새 소개 문장" in t, "table cell edits")
 

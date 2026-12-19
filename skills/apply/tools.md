@@ -25,11 +25,13 @@ python -X utf8 <scripts>/office.py scan  <파일> <낱말> [<낱말> …]
   {"op": "replace", "at": "14", "old": "바꿀 글자", "new": "새 글자"},
   {"op": "replace", "at": "14", "old": null, "new": "문단 전체를 이 글자로"},
   {"op": "insert_after", "at": "14", "like": "14", "lines": ["새 줄 1", "새 줄 2"]},
+  {"op": "remove", "at": "3/r1c2/p1"},
   {"op": "keep", "from": "12", "to": "18"}
 ]}
 ```
 
-- pptx: `{"op": "delete", "slides": [3, 4]}`, `{"op": "move", "slide": 5, "before": 2}`(`"before": "end"`이면 맨 뒤), replace와 insert_after는 docx와 같다. keep은 없다.
+- `remove`는 문단 하나를 지운다(표 칸 안 문단, pptx 문단도 된다). 본문의 묶음이나 표 전체는 `delete`로 지운다. 표 칸이나 글상자 안의 마지막 문단은 지울 수 없어 글자만 비운다. 빈 칸이 보기 싫으면 사용자가 Office에서 칸이나 열을 정리한다.
+- pptx: `{"op": "delete", "slides": [3, 4]}`, `{"op": "move", "slide": 5, "before": 2}`(`"before": "end"`이면 맨 뒤), replace, insert_after, remove는 docx와 같다. keep은 없다.
 - `expect`는 모든 op에 붙일 수 있다(pptx의 delete는 첫 쪽, move는 옮기는 쪽의 글자를 본다). 그 주소의 글자에 expect가 없으면 아무 파일도 쓰지 않고 멈춘다. **모든 op에 늘 붙인다**: 묶음은 지도의 시작 글자, 문단은 그 문단의 글자 일부. 글상자 안 글자도 expect로 쓸 수 있다.
 - 앞 op가 지운 자리를 뒤 op가 겨누면(그 앞으로 옮기기, 그 문단 고치기) 아무 파일도 쓰지 않고 멈춘다. 순서를 바꾸거나 op를 나눈다.
 - `replace`의 old는 그 문단에 정확히 한 번 있어야 한다. 바뀐 글자는 old가 처음 걸친 글자 조각의 서식(굵게 등)을 따른다.
@@ -41,6 +43,8 @@ python -X utf8 <scripts>/office.py scan  <파일> <낱말> [<낱말> …]
 
 **할 수 없는 것**: 글상자, 콘텐츠 컨트롤, 그림 속 글자 고치기, 표의 행과 칸 더하기·빼기, 새 도형이나 그림 만들기, 서식 바꾸기(글꼴, 여백, 크기). 이런 일은 사용자가 Word·PowerPoint에서 직접 하도록 무엇을 어디서 고칠지 적어 준다.
 
+**props**: 제목, 작성자, 주제, 키워드를 넣는다. 작성자를 넣으면 "마지막 수정한 사람"도 같게 한다. 설명(comments) 칸은 `--comments`를 주지 않으면 비운다(만든 도구 이름 같은 것이 남지 않게).
+
 **scan**: 본문, 표, 글상자, 머리글·바닥글, 메모, 문서 속성까지 찾는다. 서식 틀(슬라이드 마스터 등) 안의 보이지 않는 글자는 건너뛴다. 한글 낱말은 다른 글자에 붙어 있어도 찾고("예시커머스에서"), 영문·숫자 낱말은 앞뒤에 다른 영문·숫자가 없을 때만 찾는다("SK"는 "SKILL" 안에서 걸리지 않음). 결과의 "N번 슬라이드 파일"은 파일 안 번호라서 쪽 순서와 다를 수 있다.
 
 ## export.ps1: PDF 내보내기와 쪽 수
@@ -50,6 +54,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File <scripts>/export.ps1 -Path <
 ```
 
 - 원본이 아니라 사본을 Word·PowerPoint로 열어 PDF를 만들고, 쪽 수를 센다. 자기가 연 것만 닫는다.
+- 문서 속성(제목, 작성자)을 PDF에도 넣는다. 그래서 `props`를 먼저 하고 PDF를 만든다.
 - 결과는 JSON 한 줄이다: `{"ok": true, "pdf": "…", "pages": 2, "probes": [{"text": "…", "page": 1}], "backup": null}`.
 - 같은 이름의 PDF가 있으면 `backup/`으로 옮긴 뒤 새로 쓴다. 그 PDF가 열려 있으면 실패한다.
 - `-ProbeFile`(docx만): UTF-8 글자 파일, 한 줄에 글자 하나. 각 글자가 몇 쪽에서 처음 나오는지 알려 준다. 묶음의 첫 줄과 마지막 줄 글자를 넣으면, 두 쪽 번호가 다를 때 그 묶음이 쪽 나눔에서 갈라진 것이다.

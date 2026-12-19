@@ -11,8 +11,10 @@ Run with:  python -X utf8 office.py <command> ...
                                         to a backup/ folder next to it. A build
                                         result edited by hand since the last build
                                         is not overwritten without --force.
-  props <file> [--title T] [--author A] [--subject S] [--keywords K]
+  props <file> [--title T] [--author A] [--subject S] [--keywords K] [--comments C]
                                         Set document properties (backup first).
+                                        The comments ("description") field is
+                                        emptied unless --comments is given.
   scan  <file> <word> [<word> ...]      Find words anywhere in the file: body,
                                         tables, text boxes, headers, notes,
                                         properties.
@@ -34,6 +36,7 @@ build: all addresses are resolved first, then the ops run in order.
     {"op": "replace", "at": "14", "old": "old words", "new": "new words"},
     {"op": "replace", "at": "14", "old": null, "new": "whole new paragraph"},
     {"op": "insert_after", "at": "14", "like": "14", "lines": ["line 1", "line 2"]},
+    {"op": "remove",  "at": "12/r0c1/p1"},           # one paragraph (also pptx)
     {"op": "keep",    "from": "12", "to": "18"}       # docx: keep on one page
   ]}
   pptx: delete {"slides": [3, 4]}; move {"slide": 5, "before": 2} ("before": "end").
@@ -333,6 +336,22 @@ def new_paragraph(like, text: str, ns: str):
     return p
 
 
+def remove_paragraph(p, p_tag):
+    """Remove a paragraph. A table cell or text frame must keep one paragraph,
+    so the last one is emptied instead of removed."""
+    parent = p.getparent()
+    if parent is None:
+        raise PlanError("이미 지운 문단입니다")
+    siblings = [c for c in parent if c.tag == p_tag]
+    in_box = not parent.tag.endswith("}body")
+    if in_box and len(siblings) == 1:
+        for t in list(p.iter()):
+            if t.tag.endswith("}t"):
+                t.text = ""
+        return
+    parent.remove(p)
+
+
 def docx_range(children, a: str, b: str):
     if "/" in a or "/" in b:
         raise PlanError("from/to에는 본문 번호만 씁니다(표 칸 주소는 안 됨)")
@@ -372,6 +391,12 @@ def docx_build(src: Path, out: Path, plan: dict):
                     raise PlanError(f"replace는 문단 주소에만 씁니다: {op['at']}")
                 check_expect(op, el, True)
                 resolved.append((kind, op, el, None))
+            elif kind == "remove":
+                el = docx_resolve(children, str(op["at"]))
+                if el.tag != wqn("w:p"):
+                    raise PlanError(f"remove는 문단 주소에만 씁니다(표나 묶음은 delete): {op['at']}")
+                check_expect(op, el, True)
+                resolved.append((kind, op, el, None))
             elif kind == "insert_after":
                 el = docx_resolve(children, str(op["at"]))
                 like = docx_resolve(children, str(op.get("like", op["at"])))
@@ -391,7 +416,7 @@ def docx_build(src: Path, out: Path, plan: dict):
 
     for n, (kind, op, target, extra) in enumerate(resolved, 1):
         try:
-            if kind in ("replace", "insert_after") and not attached(target):
+            if kind in ("replace", "insert_after", "remove") and not attached(target):
                 raise PlanError("앞 op에서 지운 자리입니다")
             if kind == "insert_after" and not attached(extra) and extra is not target:
                 pass  # like may be a deleted paragraph: its copy is still a good template
@@ -428,6 +453,10 @@ def docx_build(src: Path, out: Path, plan: dict):
                     Paragraph(p, None).paragraph_format.keep_with_next = True
             elif kind == "replace":
                 replace_in_nodes(docx_text_nodes(target), op.get("old"), op["new"], True)
+            elif kind == "remove":
+                if target.xpath(".//w:sectPr"):
+                    raise PlanError("구역 나눔이 든 문단은 지우지 않습니다")
+                remove_paragraph(target, wqn("w:p"))
             elif kind == "insert_after":
                 anchor = target
                 for line in op["lines"]:
@@ -552,6 +581,10 @@ def pptx_build(src: Path, out: Path, plan: dict):
                 el = pptx_resolve(prs, str(op["at"]))
                 check_expect(op, el, False)
                 resolved.append((kind, op, el, None))
+            elif kind == "remove":
+                el = pptx_resolve(prs, str(op["at"]))
+                check_expect(op, el, False)
+                resolved.append((kind, op, el, None))
             elif kind == "insert_after":
                 el = pptx_resolve(prs, str(op["at"]))
                 like = pptx_resolve(prs, str(op.get("like", op["at"])))
@@ -587,6 +620,10 @@ def pptx_build(src: Path, out: Path, plan: dict):
                 if prs_slide_gone(target):
                     raise PlanError("앞 op에서 지운 쪽입니다")
                 replace_in_nodes(pptx_text_nodes(target), op.get("old"), op["new"], False)
+            elif kind == "remove":
+                if prs_slide_gone(target) or target.getparent() is None:
+                    raise PlanError("앞 op에서 지운 자리입니다")
+                remove_paragraph(target, pqn("a:p"))
             elif kind == "insert_after":
                 if prs_slide_gone(target):
                     raise PlanError("앞 op에서 지운 쪽입니다")
@@ -678,6 +715,7 @@ def cmd_props(args):
             setattr(cp, key, opts[key])
     if "author" in opts:
         cp.last_modified_by = opts["author"]
+    cp.comments = opts.get("comments", "")  # the "description" field: keep it empty in submissions
     obj.save(str(path))
     if was_built:
         write_built(path)  # a property change is not a hand edit

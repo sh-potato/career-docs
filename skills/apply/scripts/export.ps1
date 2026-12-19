@@ -71,7 +71,10 @@ try {
             $probeOut += @{ text = $t; page = $page }
             Release $f; Release $rng
         }
-        $doc.ExportAsFixedFormat($tmpPdf, 17)         # wdExportFormatPDF
+        # ExportAsFixedFormat(OutputFileName, ExportFormat=PDF, OpenAfterExport, OptimizeFor=Print,
+        #   Range=AllDocument, From, To, Item=DocumentContent, IncludeDocProps=True)
+        # IncludeDocProps is off by default, which leaves the PDF title and author empty.
+        $doc.ExportAsFixedFormat($tmpPdf, 17, $false, 0, 0, 1, 1, 0, $true)
         $doc.Close(0)                                 # wdDoNotSaveChanges
         Release $doc; $doc = $null
         if ($app.Documents.Count -eq 0) { $app.Quit() }
