@@ -1,0 +1,11 @@
+{
+  "name": "apply-kit",
+  "version": "0.1.0",
+  "description": "Master 이력서·포트폴리오(docx·pptx)를 공고마다 회사 판으로 맞춰 제출용 PDF까지 만들고, 새로 정한 문구를 Master에 되돌리며, 사용자의 문구 규칙을 쓰면서 쌓는다. 처음 한 번 /apply-kit:setup으로 지금 서류를 학습한다.",
+  "author": {
+    "name": "sh-potato",
+    "url": "https://github.com/sh-potato"
+  },
+  "repository": "https://github.com/sh-potato/apply-kit",
+  "keywords": ["resume", "portfolio", "job-application", "이력서", "포트폴리오", "채용"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "apply-kit",
+  "owner": {
+    "name": "sh-potato"
+  },
+  "metadata": {
+    "description": "지원 서류(이력서·포트폴리오) 작업용 플러그인 마켓플레이스",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "apply-kit",
+      "source": "./",
+      "description": "Master 이력서·포트폴리오를 공고마다 맞춰 제출본까지 만들고, 사용자의 문구 규칙을 쌓는다."
+    }
+  ]
+}
