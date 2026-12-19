@@ -38,10 +38,14 @@ disable-model-invocation: true
 3. **지원 흔적**: 회사 이름 폴더, 채용 공고 파일, 지원 현황 표.
 4. **그 밖의 자료**: 예전 판, 메모, 업무 자료 폴더. 나중에 "Master 밖 후보"를 찾을 곳이다.
 5. **환경**: 아래를 실제로 돌려 본다.
-   - `python -X utf8 -c "import docx, pptx; print('ok')"`. `python`이 없으면 `py -3`도 시도한다. 되는 쪽을 "Python 명령"으로 적는다(예: `py -3 -X utf8`). 둘 다 없으면 Python을 설치해야 한다고 알리고(python.org 또는 Microsoft Store, 설치할 때 "Add to PATH" 선택) 멈춘다.
-   - 라이브러리가 없으면 설치 명령(`<Python 명령> -m pip install --user python-docx python-pptx`)을 보여 주고 **허락을 받은 뒤** 설치한다.
+   - `python -X utf8 -c "import docx, pptx; print('ok')"`. `python`이 없으면 `py -3`도 시도한다. 되는 쪽을 "Python 명령"으로 적는다(예: `py -3 -X utf8`). `python`이 Microsoft Store를 여는 빈 바로 가기일 수도 있으니, 버전이 실제로 찍혀야 있는 것으로 본다.
+   - **Python이 없으면 사용자가 직접 설치하게 하지 말고, 허락을 받아 대신 설치한다.** 사용자는 설치 방법을 모를 수 있다. "Python이 없어서 설치가 필요합니다. 제가 설치할까요?"라고 한 번 묻고, 허락하면:
+     1. `winget install -e --id Python.Python.3.13 --scope user --silent --accept-package-agreements --accept-source-agreements`로 설치한다. 설치 창이나 권한 확인 창이 뜨면 사용자에게 "예"를 눌러 달라고 한다.
+     2. 지금 세션은 새 PATH를 모른다. 설치된 python.exe의 전체 경로를 찾는다(보통 `%LOCALAPPDATA%\Programs\Python\Python313\python.exe`). 그 경로로 버전을 확인하고, "Python 명령"에 전체 경로를 적는다(예: `"C:/Users/<이름>/AppData/Local/Programs/Python/Python313/python.exe" -X utf8`). 이 세션에서는 그 경로로 계속 쓴다.
+     3. winget이 없거나 설치가 실패하면, 사용자에게 python.org에서 받는 방법을 한 단계씩 안내한다(설치 첫 화면에서 "Add python.exe to PATH"를 켜기). 설치가 끝나면 Claude Code를 다시 시작한 뒤 `/career-docs:setup`을 다시 부르게 한다.
+   - 라이브러리가 없으면 "서류 파일을 다루는 데 필요한 부품(python-docx, python-pptx, pymupdf)을 설치할까요?"라고 한 번 묻고, 허락하면 `<Python 명령> -m pip install --user python-docx python-pptx pymupdf`로 설치한다.
    - Master 후보 하나로 `office.py map`을 돌린다.
-   - PDF를 쪽 그림으로 볼 수 있는지 본다: `python -X utf8 -c "import pymupdf"`. 없으면 설치(`<Python 명령> -m pip install --user pymupdf`)를 권한다. 없어도 다른 일은 되지만, 회사 판의 모양을 눈으로 확인하지 못한다.
+   - PDF를 쪽 그림으로 볼 수 있는지 본다: `<Python 명령> -c "import pymupdf"`. 위에서 함께 설치하지 않았다면 설치를 권한다. 없어도 다른 일은 되지만, 회사 판의 모양을 눈으로 확인하지 못한다.
    - Master 후보로 `export.ps1`을 돌려 PDF가 만들어지는지, 쪽 수가 나오는지 본다(스크립트가 사본을 연다). PDF는 `docs/apply/backup/` 같은 작업용 자리에 쓴다. 멈췄을 때의 처리는 tools.md의 export.ps1 절을 따른다. 실패하면 "PDF는 Office에서 직접 내보내고, 쪽 수와 글자 확인만 자동으로 한다"로 기록한다.
    - 스크립트 사용법은 [../apply/tools.md](../apply/tools.md)에 있다.
 6. 이미 있는 `CLAUDE.md`에 `## career-docs` 절이 있는지 본다.

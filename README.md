@@ -12,7 +12,7 @@
 ## 필요한 것
 
 - Windows, Microsoft Word와 PowerPoint(PDF 내보내기와 쪽 수 세기에 씁니다)
-- Python 3: [python.org](https://www.python.org/downloads/)에서 설치하고, 설치 화면에서 "Add python.exe to PATH"를 켭니다. `python-docx`, `python-pptx`(필수)와 `pymupdf`(PDF를 쪽 그림으로 확인할 때)는 처음 세팅 때 설치를 물어봅니다.
+- Python 3과 부품(`python-docx`, `python-pptx`, `pymupdf`): 없으면 처음 세팅(`/career-docs:setup`) 때 Claude가 설치할지 묻고, 허락하면 대신 설치합니다(winget 사용). 직접 설치해 둬도 됩니다.
 - Claude Code
 - 회사가 hwp 양식을 주면 한글 프로그램에서 docx로 저장해 쓰거나, 칸마다 붙여 넣을 입력본을 받아 직접 옮깁니다.
 - Master가 `.hwp`·`.doc`·`.ppt`라면 Word·PowerPoint에서 `.docx`·`.pptx`로 "다른 이름으로 저장"해 두세요. 이 플러그인은 docx와 pptx만 다룹니다.
