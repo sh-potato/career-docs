@@ -7,5 +7,13 @@
     "url": "https://github.com/sh-potato"
   },
   "repository": "https://github.com/sh-potato/apply-kit",
-  "keywords": ["resume", "portfolio", "job-application", "이력서", "포트폴리오", "채용"]
+  "keywords": [
+    "resume",
+    "portfolio",
+    "job-application",
+    "이력서",
+    "포트폴리오",
+    "채용"
+  ],
+  "license": "MIT"
 }
