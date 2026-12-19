@@ -14,15 +14,9 @@
 - Windows, Microsoft Word와 PowerPoint(PDF 내보내기와 쪽 수 세기에 씁니다)
 - Python 3: [python.org](https://www.python.org/downloads/)에서 설치하고, 설치 화면에서 "Add python.exe to PATH"를 켭니다. `python-docx`, `python-pptx`는 처음 세팅 때 설치를 물어봅니다.
 - Claude Code
-- Git for Windows와 GitHub CLI(`gh`): 비공개 저장소에서 설치할 때 씁니다.
 - Master가 `.hwp`·`.doc`·`.ppt`라면 Word·PowerPoint에서 `.docx`·`.pptx`로 "다른 이름으로 저장"해 두세요. 이 플러그인은 docx와 pptx만 다룹니다.
 
 ## 설치
-
-이 저장소는 비공개입니다.
-
-1. 저장소 주인이 보낸 GitHub 초대(메일이나 GitHub 알림)를 수락합니다.
-2. 터미널에서 `gh auth login`으로 그 GitHub 계정에 로그인합니다. "Authenticate Git with your GitHub credentials?"에는 Yes를 고릅니다.
 
 Claude Code에서:
 
