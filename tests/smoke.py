@@ -133,6 +133,20 @@ def main():
         {"op": "delete", "slides": [3]},
         {"op": "replace", "at": "s3/#3/p0", "old": "문제", "new": "과제"}]), ok=False)
 
+    # a company form: empty cells are listed and can be filled
+    m = run("map", "지정양식_가람페이.docx")
+    check("| 1/r0c1/p0 | 칸 문단 |  |  | 빈 칸 |" in m, "empty form cell listed")
+    run("build", "지정양식_가람페이.docx", "form.docx", plan("form.json", [
+        {"op": "replace", "at": "1/r0c1/p0", "old": None, "new": "한예시"},
+        {"op": "replace", "at": "1/r4c1/p0", "old": None, "new": "재구매율 4.1%p 상승"},
+        {"op": "insert_after", "at": "1/r4c1/p0", "like": "1/r4c0/p0", "lines": ["리포트 작성 시간 83% 단축"]},
+        {"op": "replace", "at": "4/r0c0/p0", "old": None, "new": "자기소개 첫 문단"}]))
+    t = run("text", "form.docx")
+    check("한예시" in t and "재구매율 4.1%p 상승" in t and "83% 단축" in t and "자기소개 첫 문단" in t, "form cells filled")
+    (OUT / "answers.md").write_text("# 입력본\n> 메모\n## 자기소개\n데이터로 일합니다.\n둘째 줄\n## 빈 칸\n", encoding="utf-8")
+    c = run("count", "answers.md")
+    check("| 자기소개 | 15 | 12 | 26 |" in c, f"count {c}")
+
     # props and scan; props must not count as a hand edit
     run("props", "pf.pptx", "--title", "한예시 포트폴리오", "--author", "한예시")
     s = run("scan", "pf.pptx", "Master", "샘플랩")

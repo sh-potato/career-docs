@@ -12,8 +12,9 @@
 ## 필요한 것
 
 - Windows, Microsoft Word와 PowerPoint(PDF 내보내기와 쪽 수 세기에 씁니다)
-- Python 3: [python.org](https://www.python.org/downloads/)에서 설치하고, 설치 화면에서 "Add python.exe to PATH"를 켭니다. `python-docx`, `python-pptx`는 처음 세팅 때 설치를 물어봅니다.
+- Python 3: [python.org](https://www.python.org/downloads/)에서 설치하고, 설치 화면에서 "Add python.exe to PATH"를 켭니다. `python-docx`, `python-pptx`(필수)와 `pymupdf`(PDF를 쪽 그림으로 확인할 때)는 처음 세팅 때 설치를 물어봅니다.
 - Claude Code
+- 회사가 hwp 양식을 주면 한글 프로그램에서 docx로 저장해 쓰거나, 칸마다 붙여 넣을 입력본을 받아 직접 옮깁니다.
 - Master가 `.hwp`·`.doc`·`.ppt`라면 Word·PowerPoint에서 `.docx`·`.pptx`로 "다른 이름으로 저장"해 두세요. 이 플러그인은 docx와 pptx만 다룹니다.
 
 ## 설치
@@ -42,6 +43,7 @@ Claude Code에서:
 | `/career-docs:setup` | **처음 한 번.** 폴더의 서류를 살펴 Master를 정하고, 묶음 지도, 사실 장부, 말투와 규칙을 `docs/apply/`에 만듭니다. 묻는 말에 답하면 됩니다. 다시 돌리면 고칠 곳만 고칩니다. |
 | `/career-docs:apply <공고 링크나 본문>` | 공고 하나를 제출 PDF까지 만듭니다: 공고 저장 → 선별 → 구성 후보와 쪽 수 → 문구 → 포트폴리오 → 제출본과 검사 → 독립 검토 → 폴더 정리 → Master 반영 |
 | `/career-docs:jd-match <공고>` | 공고 분석과 선별 문서만 만듭니다(Master와 회사 판은 고치지 않음). "지원할 만한가"를 볼 때 씁니다. |
+| `/career-docs:form-fill <양식 파일 / 사이트 이름>` | 회사 지정 양식(docx, hwp)이나 채용 사이트 입력칸을 Master 내용으로 칸마다 채웁니다. 양식은 채운 사본과 PDF를, 사이트는 칸마다 붙여 넣을 글자와 글자 수를 정리한 입력본을 만듭니다. `apply`가 공고에서 지정 양식을 찾으면 알아서 부릅니다. |
 | `/career-docs:wording` | 문구 후보를 받거나 Master 문구를 다듬습니다. "이 줄 다듬어 줘", "후보 줘"라고만 해도 불립니다. |
 
 ## 작업 폴더에 생기는 것
@@ -53,6 +55,7 @@ docs/apply/
   facts.md         서류에 쓸 수 있는 숫자와 사실(출처와 기여)
   rules.md         당신의 진행 방식, 말투, 줄 쓰는 법, 쓰지 않는 말
   change-log.md    문구가 정해질 때마다 쌓이는 기록
+  forms/<사이트>.md 채용 사이트마다 입력칸 목록과 지난번 글자
 Master/            Master 이력서·포트폴리오와 backup/
 지원/<회사>/        제출 PDF(맨 위)와 _작업 파일/
 ```

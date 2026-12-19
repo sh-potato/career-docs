@@ -10,6 +10,8 @@ python -X utf8 <scripts>/office.py text  <파일>            # 머리글·바닥
 python -X utf8 <scripts>/office.py build <기준 파일> <결과> <plan.json> [--overwrite] [--force]
 python -X utf8 <scripts>/office.py props <파일> --title "…" --author "…" [--subject …] [--keywords …]
 python -X utf8 <scripts>/office.py scan  <파일> <낱말> [<낱말> …]
+python -X utf8 <scripts>/office.py render <pdf> <폴더> [--dpi 110]   # 쪽마다 PNG(pymupdf 필요)
+python -X utf8 <scripts>/office.py count <입력본.md>                # 칸(제목)마다 글자 수
 ```
 
 **주소**
@@ -34,6 +36,7 @@ python -X utf8 <scripts>/office.py scan  <파일> <낱말> [<낱말> …]
 - pptx: `{"op": "delete", "slides": [3, 4]}`, `{"op": "move", "slide": 5, "before": 2}`(`"before": "end"`이면 맨 뒤), replace, insert_after, remove는 docx와 같다. keep은 없다.
 - `expect`는 모든 op에 붙일 수 있다(pptx의 delete는 첫 쪽, move는 옮기는 쪽의 글자를 본다). 그 주소의 글자에 expect가 없으면 아무 파일도 쓰지 않고 멈춘다. **모든 op에 늘 붙인다**: 묶음은 지도의 시작 글자, 문단은 그 문단의 글자 일부. 글상자 안 글자도 expect로 쓸 수 있다.
 - 앞 op가 지운 자리를 뒤 op가 겨누면(그 앞으로 옮기기, 그 문단 고치기) 아무 파일도 쓰지 않고 멈춘다. 순서를 바꾸거나 op를 나눈다.
+- `map`은 표의 빈 칸도 "빈 칸"으로 보여 준다. 빈 칸은 `{"op": "replace", "at": "<칸 주소>", "old": null, "new": "…"}`로 채운다. 새 글자는 그 칸에 정해 둔 글꼴을 따른다.
 - `replace`의 old는 그 문단에 정확히 한 번 있어야 한다. 바뀐 글자는 old가 처음 걸친 글자 조각의 서식(굵게 등)을 따른다.
 - `insert_after`는 `like` 문단의 서식을 복사한 새 문단을 넣는다. 문단 서식(목록 기호, 들여쓰기, 줄 간격)은 그대로 온다. 글자 서식은 like에서 가장 긴 글자 조각의 서식을 쓴다. like가 `이름표: 내용` 꼴이고 이름표만 서식이 다르면(굵게 등), 새 줄도 첫 쌍점까지는 이름표 서식, 그 뒤는 내용 서식으로 나눈다. 넣은 뒤 PDF로 서식을 눈으로 확인한다.
 - `keep`은 범위 안의 문단이 같은 쪽에 붙어 있게 한다(다음 문단과 함께). 쪽 나눔에서 묶음이 갈라질 때 쓴다.
@@ -42,6 +45,10 @@ python -X utf8 <scripts>/office.py scan  <파일> <낱말> [<낱말> …]
 - 파일이 Word나 PowerPoint에서 열려 있으면(`~$` 잠금 파일) 멈춘다. 닫아 달라고 한다.
 
 **할 수 없는 것**: 글상자, 콘텐츠 컨트롤, 그림 속 글자 고치기, 표의 행과 칸 더하기·빼기, 새 도형이나 그림 만들기, 서식 바꾸기(글꼴, 여백, 크기). 이런 일은 사용자가 Word·PowerPoint에서 직접 하도록 무엇을 어디서 고칠지 적어 준다.
+
+**render**: PDF의 쪽마다 PNG를 만든다. Read로 열어 모양(잘림, 빈 칸, 번호, 목차)을 눈으로 본다. pymupdf가 없으면 설치 명령을 알려 주고 멈춘다.
+
+**count**: 입력본 md에서 제목(`#`) 한 줄과 그 아래 글자를 한 칸으로 보고, 칸마다 글자 수를 표로 낸다: 공백 포함, 공백 제외, 바이트(한글 2바이트, 옛 사이트 방식), 바이트(UTF-8), 줄 수. `>`로 시작하는 줄과 `<!-- -->` 주석은 세지 않는다. 줄바꿈도 한 글자로 센다.
 
 **props**: 제목, 작성자, 주제, 키워드를 넣는다. 작성자를 넣으면 "마지막 수정한 사람"도 같게 한다. 설명(comments) 칸은 `--comments`를 주지 않으면 비운다(만든 도구 이름 같은 것이 남지 않게).
 

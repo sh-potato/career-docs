@@ -147,6 +147,21 @@ def portfolio(path: Path):
     prs.save(path)
 
 
+def company_form(path: Path):
+    """A company's own application form: a label column and empty answer cells."""
+    d = docx.Document()
+    d.add_heading("입사지원서 (가람페이)", 1)
+    t = d.add_table(rows=5, cols=2)
+    t.style = "Table Grid"
+    for r, label in enumerate(["성명", "지원 분야", "최근 경력(회사 / 기간)", "보유 기술", "주요 성과"]):
+        t.cell(r, 0).text = label
+    d.add_paragraph("")
+    d.add_paragraph("자기소개 (공백 포함 500자 이내)")
+    t2 = d.add_table(rows=1, cols=1)
+    t2.style = "Table Grid"
+    d.save(path)
+
+
 def main():
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "fixtures")
     out.mkdir(parents=True, exist_ok=True)
@@ -154,6 +169,7 @@ def main():
     table_resume(out / "이력서_예시커머스.docx")
     textbox_resume(out / "이력서_샘플랩.docx")
     portfolio(out / "포트폴리오_Master.pptx")
+    company_form(out / "지정양식_가람페이.docx")
     print(f"만듦: {out}")
 
 

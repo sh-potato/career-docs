@@ -19,6 +19,10 @@ Run with:  python -X utf8 office.py <command> ...
                                         tables, text boxes, headers, notes,
                                         properties.
   text  <file>                          Print all text, one paragraph per line.
+  render <pdf> <folder> [--dpi 110]     One PNG per page (needs pymupdf).
+  count <answers.md>                    Count characters per section of a
+                                        markdown answer sheet (with and without
+                                        spaces, bytes).
 
 Addresses (from `map`):
   docx  "12"                body element 12 (a paragraph or a table)
@@ -152,12 +156,36 @@ def node_text(nodes) -> str:
     return "".join(n.text or "" for n in nodes)
 
 
+def fill_empty(p, text: str, ns: str):
+    """Put text into a paragraph that has no text yet (an empty form cell).
+    The new run takes the paragraph mark's formatting, so it looks like the cell."""
+    r = p.makeelement(f"{{{ns}}}r", {})
+    if ns == W_NS:
+        mark = p.find(f"{{{ns}}}pPr/{{{ns}}}rPr")
+    else:
+        mark = p.find(f"{{{ns}}}endParaRPr")
+    if mark is not None:
+        rpr = copy.deepcopy(mark)
+        rpr.tag = f"{{{ns}}}rPr"
+        r.append(rpr)
+    t = r.makeelement(f"{{{ns}}}t", {})
+    t.text = text
+    if ns == W_NS:
+        t.set(XML_SPACE, "preserve")
+    r.append(t)
+    end = p.find(f"{{{ns}}}endParaRPr")
+    if end is not None:
+        end.addprevious(r)
+    else:
+        p.append(r)
+
+
 def replace_in_nodes(nodes, old, new, is_docx: bool):
     texts = [n.text or "" for n in nodes]
     full = "".join(texts)
     if old is None:  # whole paragraph
         if not nodes:
-            raise PlanError("글자가 없는 문단은 통째로 바꿀 수 없습니다. insert_after를 쓰세요")
+            raise PlanError("글자가 없는 문단입니다")
         start, end = 0, len(full)
     else:
         if old == "":
@@ -235,6 +263,9 @@ def docx_map(path: Path):
                 txt = node_text(docx_text_nodes(p))
                 if txt.strip():
                     rows.append({"addr": f"{i}/{suf}", "kind": "칸 문단", "style": docx_style(p), "text": txt, "flags": []})
+                elif suf.endswith("/p0") and len(p.getparent().findall(wqn("w:p"))) == 1:
+                    # an empty cell: in a form, this is where an answer goes
+                    rows.append({"addr": f"{i}/{suf}", "kind": "칸 문단", "style": docx_style(p), "text": "", "flags": ["빈 칸"]})
         else:
             txt = node_text(docx_text_nodes(el))
             rows.append({"addr": str(i), "kind": tag, "style": "", "text": txt, "flags": ["편집 안 됨"]})
@@ -452,7 +483,11 @@ def docx_build(src: Path, out: Path, plan: dict):
                 for p in paras[:-1]:
                     Paragraph(p, None).paragraph_format.keep_with_next = True
             elif kind == "replace":
-                replace_in_nodes(docx_text_nodes(target), op.get("old"), op["new"], True)
+                nodes = docx_text_nodes(target)
+                if not nodes and op.get("old") is None:
+                    fill_empty(target, op["new"], W_NS)
+                else:
+                    replace_in_nodes(nodes, op.get("old"), op["new"], True)
             elif kind == "remove":
                 if target.xpath(".//w:sectPr"):
                     raise PlanError("구역 나눔이 든 문단은 지우지 않습니다")
@@ -482,9 +517,12 @@ def pptx_shape_rows(slide_no, shape, rows):
         rows.append({"addr": base, "kind": "표", "style": shape.name, "text": "", "flags": []})
         for r, row in enumerate(shape.table.rows):
             for c, cell in enumerate(row.cells):
-                for p_i, p in enumerate(cell.text_frame.paragraphs):
+                paras = cell.text_frame.paragraphs
+                for p_i, p in enumerate(paras):
                     if p.text.strip():
                         rows.append({"addr": f"{base}/r{r}c{c}/p{p_i}", "kind": "칸 문단", "style": "", "text": p.text, "flags": []})
+                if len(paras) == 1 and not paras[0].text.strip():
+                    rows.append({"addr": f"{base}/r{r}c{c}/p0", "kind": "칸 문단", "style": "", "text": "", "flags": ["빈 칸"]})
         return
     if getattr(shape, "has_text_frame", False) and shape.has_text_frame:
         for p_i, p in enumerate(shape.text_frame.paragraphs):
@@ -619,7 +657,11 @@ def pptx_build(src: Path, out: Path, plan: dict):
             elif kind == "replace":
                 if prs_slide_gone(target):
                     raise PlanError("앞 op에서 지운 쪽입니다")
-                replace_in_nodes(pptx_text_nodes(target), op.get("old"), op["new"], False)
+                nodes = pptx_text_nodes(target)
+                if not nodes and op.get("old") is None:
+                    fill_empty(target, op["new"], A_NS)
+                else:
+                    replace_in_nodes(nodes, op.get("old"), op["new"], False)
             elif kind == "remove":
                 if prs_slide_gone(target) or target.getparent() is None:
                     raise PlanError("앞 op에서 지운 자리입니다")
@@ -806,11 +848,70 @@ def cmd_text(args):
                     print(f"(메모) {nt}")
 
 
+def cmd_render(args):
+    """Write one PNG per PDF page so the pages can be looked at as pictures."""
+    if len(args) < 2:
+        fail("render <pdf> <폴더> [--dpi 110]")
+    try:
+        import pymupdf
+    except ImportError:
+        try:
+            import fitz as pymupdf  # older name of the same library
+        except ImportError:
+            fail("쪽 그림을 만들려면 pymupdf가 필요합니다. 설치: python -m pip install --user pymupdf", 3)
+    pdf, outdir = Path(args[0]), Path(args[1])
+    dpi = int(args[args.index("--dpi") + 1]) if "--dpi" in args else 110
+    outdir.mkdir(parents=True, exist_ok=True)
+    doc = pymupdf.open(str(pdf))
+    for i, page in enumerate(doc, 1):
+        dest = outdir / f"{pdf.stem}_p{i:02d}.png"
+        page.get_pixmap(dpi=dpi).save(str(dest))
+        print(dest)
+    doc.close()
+
+
+def cmd_count(args):
+    """Count characters per section of a markdown answer sheet (입력본).
+    A section is a heading line (#...) and the text under it, up to the next
+    heading. Lines starting with '>' and HTML comments are notes, not counted."""
+    path = Path(args[0])
+    sections, title, buf = [], None, []
+    in_comment = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        st = line.strip()
+        if in_comment:
+            in_comment = "-->" not in st
+            continue
+        if st.startswith("<!--"):
+            in_comment = "-->" not in st
+            continue
+        if st.startswith("#"):
+            if title is not None:
+                sections.append((title, buf))
+            title, buf = st.lstrip("#").strip(), []
+            continue
+        if st.startswith(">"):
+            continue
+        buf.append(line)
+    if title is not None:
+        sections.append((title, buf))
+    print("| 칸 | 공백 포함 | 공백 제외 | 바이트(한글 2) | 바이트(UTF-8) | 줄 |")
+    print("|---|---|---|---|---|---|")
+    for title, lines in sections:
+        text = "\n".join(lines).strip("\n")
+        if not text.strip():
+            continue
+        no_space = re.sub(r"\s", "", text)
+        euckr = len(text.encode("cp949", errors="replace"))
+        print(f"| {title} | {len(text)} | {len(no_space)} | {euckr} | {len(text.encode('utf-8'))} | {text.count(chr(10)) + 1} |")
+
+
 def main():
-    if len(sys.argv) < 3 or sys.argv[1] not in {"map", "build", "props", "scan", "text"}:
+    if len(sys.argv) < 3 or sys.argv[1] not in {"map", "build", "props", "scan", "text", "count", "render"}:
         print(__doc__)
         sys.exit(2)
-    {"map": cmd_map, "build": cmd_build, "props": cmd_props, "scan": cmd_scan, "text": cmd_text}[sys.argv[1]](sys.argv[2:])
+    {"map": cmd_map, "build": cmd_build, "props": cmd_props, "scan": cmd_scan, "text": cmd_text,
+     "count": cmd_count, "render": cmd_render}[sys.argv[1]](sys.argv[2:])
 
 
 if __name__ == "__main__":
